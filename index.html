@@ -1,344 +1,1150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Piyush Raj | Data Scientist</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyush Raj | Senior Data Scientist &amp; AI Architect</title>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <header class="hero">
-        <nav class="nav">
-          <div class="logo">Piyush Raj</div>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
 
-          <button class="theme-toggle icon" id="themeToggle" aria-label="Toggle dark mode">
-            <span class="sun" aria-hidden="true">☀</span>
-            <span class="moon" aria-hidden="true">☾</span>
-          </button>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-          <div class="nav-actions">
-            <a class="ghost" href="mailto:praj98730@gmail.com">Email</a>
-            <a class="cta" href="MyResume.pdf" download>Download PDF</a>
-          </div>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyan: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'modern-bg': 'radial-gradient(circle at 10% 15%, #ecfeff 0%, transparent 45%), radial-gradient(circle at 85% 10%, #eff6ff 0%, transparent 45%), radial-gradient(circle at 20% 90%, #f5f3ff 0%, transparent 45%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+    
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-sans antialiased text-slate-900 bg-white;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                @apply font-serif;
+            }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-modern-bg min-h-screen">
+    <div id="root" class="relative">
+        <!-- Header -->
+        <nav id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm py-4 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                    <a href="#hero" class="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+                        PR
+                    </a>
+                    <!-- Desktop Nav -->
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#about" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">About</a>
+                        <a href="#services" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">Services</a>
+                        <a href="#projects" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">Projects</a>
+                        <a href="#experience" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">Experience</a>
+                        <a href="#recognition" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">Recognition</a>
+                        <a href="#contact" class="nav-link text-gray-600 hover:text-cyan-600 transition-colors font-medium">Contact</a>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-gray-600 hover:text-cyan-600 transition-colors">
+                            <i data-lucide="menu"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Nav -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-sm border-t mt-4 py-6 px-4 space-y-4 shadow-xl">
+                <a href="#about" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">About</a>
+                <a href="#services" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">Services</a>
+                <a href="#projects" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">Projects</a>
+                <a href="#experience" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">Experience</a>
+                <a href="#recognition" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">Recognition</a>
+                <a href="#contact" class="block text-lg text-gray-600 hover:text-cyan-600 transition-colors font-medium">Contact</a>
+            </div>
         </nav>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Data Scientist · Analyst · ML</p>
-            <h1>
-              Dynamic and results-oriented
-              <span>Data Scientist</span>
-              with 8+ years of impact.
-            </h1>
-            <p class="lead">
-              Proven expertise in analytics, machine learning, and software development to
-              extract insights, optimize business processes, and drive strategic decisions.
-              Adept at handling complex, high-dimensional datasets and improving model
-              effectiveness.
-            </p>
-            <div class="hero-actions">
-              <a class="cta" href="mailto:praj98730@gmail.com">Let's Talk</a>
-              <a class="outline" href="#experience">View Experience</a>
-            </div>
-            <div class="trust">
-              <div>
-                <strong>8+ Years</strong>
-                <span>Data Science, ML, Analytics, Software</span>
-              </div>
-              <div>
-                <strong>30%+</strong>
-                <span>Operational efficiency improvements</span>
-              </div>
-              <div>
-                <strong>GenAI</strong>
-                <span>Vector DB + LlamaIndex, augmentation</span>
-              </div>
-            </div>
-          </div>
+        <!-- Home View -->
+        <div id="home-view" class="animate-fade-in">
+            <!-- Hero Section -->
+            <section id="hero" class="px-4 pt-32 pb-16 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-cyan-100 rounded-full text-sm font-semibold border border-white/15">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Freelance Data Scientist · AI Automation · BI Dashboards
+                        </div>
+                        <div class="space-y-5">
+                            <h1 class="text-5xl md:text-7xl font-bold leading-tight">Piyush Raj</h1>
+                            <p class="text-xl md:text-2xl text-cyan-50 max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+                                I help founders, finance teams, and operations leaders turn messy data into forecasting models, decision dashboards, and AI workflows that save time and improve revenue.
+                            </p>
+                        </div>
 
-          <div class="hero-card">
-            <div class="card-header">
-              <div>
-                <p class="mini">Contact</p>
-                <h3>Mumbai, Maharashtra</h3>
-              </div>
-              <span class="badge">Open to roles</span>
-            </div>
-            <div class="contact-list">
-              <div>
-                <p>Phone</p>
-                <span>8240353952</span>
-              </div>
-              <div>
-                <p>Email</p>
-                <span>praj98730@gmail.com</span>
-              </div>
-            </div>
-            <div class="objective">
-              <h4>Job Objective</h4>
-              <p>
-                Seeking challenging opportunities in Data Science, Analytics, or Machine Learning
-                within dynamic tech hubs like Mumbai, Pune, or Bangalore. Passionate about
-                leveraging data-driven insights and cutting-edge technologies to solve complex
-                business problems and drive impactful outcomes.
-              </p>
-            </div>
-            <a class="cta full" href="#projects">Explore Projects</a>
-          </div>
-        </div>
-      </header>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto lg:mx-0">
+                            <div class="p-5 bg-white/10 backdrop-blur border border-white/15 rounded-lg">
+                                <div class="text-3xl font-bold text-white">8+</div>
+                                <div class="text-sm text-cyan-100 font-medium">Years shipping ML systems</div>
+                            </div>
+                            <div class="p-5 bg-white/10 backdrop-blur border border-white/15 rounded-lg">
+                                <div class="text-3xl font-bold text-white">30%</div>
+                                <div class="text-sm text-cyan-100 font-medium">Efficiency gains delivered</div>
+                            </div>
+                            <div class="p-5 bg-white/10 backdrop-blur border border-white/15 rounded-lg">
+                                <div class="text-3xl font-bold text-white">5k+</div>
+                                <div class="text-sm text-cyan-100 font-medium">Daily assets scored</div>
+                            </div>
+                        </div>
 
-      <section class="section" id="experience">
-        <div class="section-title">
-          <p class="eyebrow">Experience</p>
-          <h2>Building models that move business outcomes</h2>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                            <a href="mailto:praj98730@gmail.com?subject=Freelance%20Data%20Science%20Project" class="inline-flex items-center px-7 py-3 bg-emerald-400 hover:bg-emerald-300 text-slate-950 rounded-lg transition-all shadow-lg font-bold">
+                                Start a Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </a>
+                            <a href="#projects" class="inline-flex items-center px-7 py-3 border border-white/25 hover:border-white/60 text-white rounded-lg transition-all font-semibold">
+                                View Case Studies
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-5 pt-2 text-sm text-cyan-100">
+                            <a href="https://www.linkedin.com/in/piyush-raj-197b3212a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors" aria-label="LinkedIn">
+                                <img src="assets/images/linkedin.svg" alt="LinkedIn" class="w-5 h-5"> LinkedIn
+                            </a>
+                            <a href="https://www.mygreatlearning.com/eportfolio/piyush-raj3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+                                <i data-lucide="badge-check" class="w-5 h-5"></i> MIT IDSS Portfolio
+                            </a>
+                            <a href="mailto:praj98730@gmail.com" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+                                <i data-lucide="mail" class="w-5 h-5"></i> Email
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-white/20">
+                            <div class="h-48 overflow-hidden">
+                                <img src="assets/images/stock.jpg" alt="Financial analytics dashboard preview" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 space-y-5">
+                                <div>
+                                    <p class="text-sm font-bold text-cyan-700 mb-2">Client outcomes</p>
+                                    <h2 class="text-2xl font-bold text-slate-950">Models, dashboards, and automations built for measurable business impact.</h2>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                                        <i data-lucide="trending-up" class="w-5 h-5 text-emerald-600 mt-1"></i>
+                                        <div>
+                                            <p class="font-bold">Portfolio intelligence</p>
+                                            <p class="text-sm text-slate-600">Forecasting and risk signals for investment teams.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                                        <i data-lucide="workflow" class="w-5 h-5 text-cyan-600 mt-1"></i>
+                                        <div>
+                                            <p class="font-bold">AI workflow automation</p>
+                                            <p class="text-sm text-slate-600">LLM agents that reduce manual analysis and QA effort.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-600 mt-1"></i>
+                                        <div>
+                                            <p class="font-bold">Decision dashboards</p>
+                                            <p class="text-sm text-slate-600">Power BI, Plotly, and executive reporting for daily action.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="py-20 px-4 bg-white">
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5">
+                        <div class="inline-block px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-semibold border border-emerald-100 mb-5">
+                            Client-Focused Delivery
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">Senior data science execution without the enterprise drag.</h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            I combine 8+ years of data science, ML engineering, analytics, and product delivery experience to build practical systems for teams that need results, not research theatre.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                        <div class="p-6 bg-slate-50 border border-slate-100 rounded-xl">
+                            <i data-lucide="target" class="w-7 h-7 text-cyan-600 mb-4"></i>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Business-first modeling</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Forecasting, classification, recommendation systems, and optimization tied to revenue, risk, cost, or time saved.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 border border-slate-100 rounded-xl">
+                            <i data-lucide="database" class="w-7 h-7 text-emerald-600 mb-4"></i>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Production-ready pipelines</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Clean data ingestion, feature engineering, SQL/Python automation, APIs, and dashboards that teams can operate.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 border border-slate-100 rounded-xl">
+                            <i data-lucide="bot" class="w-7 h-7 text-indigo-600 mb-4"></i>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">GenAI implementation</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">RAG, LlamaIndex, LangChain, multimodal extraction, and workflow agents for document-heavy operations.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 border border-slate-100 rounded-xl">
+                            <i data-lucide="presentation" class="w-7 h-7 text-amber-600 mb-4"></i>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Stakeholder communication</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Clear metrics, executive-ready visuals, and delivery updates that make technical work easy to trust.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="py-20 px-4 bg-slate-50">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-14">
+                        <div class="inline-block px-4 py-2 bg-cyan-100/70 text-cyan-700 rounded-full text-sm font-semibold border border-cyan-200 mb-4">
+                            Freelance Services
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">High-impact work clients can hire me for</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Focused engagements for teams that need data products, automation, or analytics they can put into production.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+                            <i data-lucide="line-chart" class="w-8 h-8 text-cyan-600 mb-5"></i>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Predictive Analytics</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Lead scoring, churn prediction, demand forecasting, risk scoring, and portfolio signals.</p>
+                        </div>
+                        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+                            <i data-lucide="brain-circuit" class="w-8 h-8 text-indigo-600 mb-5"></i>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">AI Automation</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">LLM workflows, document extraction, RAG search, QA automation, and internal assistants.</p>
+                        </div>
+                        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+                            <i data-lucide="bar-chart-3" class="w-8 h-8 text-emerald-600 mb-5"></i>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Dashboards &amp; BI</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Power BI, Plotly, KPI reporting, data storytelling, and executive decision systems.</p>
+                        </div>
+                        <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+                            <i data-lucide="cloud-cog" class="w-8 h-8 text-amber-600 mb-5"></i>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Data Engineering</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Python/SQL pipelines, feature stores, APIs, ETL, model serving, and cloud deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="py-20 px-4 bg-white/50 backdrop-blur-sm">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block px-4 py-2 bg-blue-100/50 text-blue-700 rounded-full text-sm font-semibold border border-blue-200 mb-4">
+                            Career Path
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Professional Experience</h2>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <!-- Qualitest -->
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition-all p-6 border-l-4 border-l-cyan-500">
+                            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Senior Data Scientist</h3>
+                                    <p class="text-cyan-600 font-semibold">Qualitest</p>
+                                </div>
+                                <div class="text-left md:text-right">
+                                    <p class="text-sm font-medium text-gray-500">01/2025 - Present</p>
+                                    <p class="text-xs text-gray-400">Remote</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-gray-600 text-sm list-disc pl-5">
+                                <li>Leading AI feature development for a test‑automation product, accelerating the software testing lifecycle and improving quality at scale.</li>
+                                <li>Implemented multimodal extraction that converts images into structured test requirements, saving SMEs up to 30 minutes per requirement‑gathering session.</li>
+                                <li>Built an automation bot that transforms test cases into feature files, automation scripts, and page objects in Java, JavaScript, and Playwright.</li>
+                                <li>Designed workflows that standardize requirement‑to‑automation handoff, improving consistency across teams and projects.</li>
+                                <li>Enhanced the requirement bot to avoid redundant requirements across images, documents, and PDFs, saving SMEs a large chunk of their working hours.</li>
+                                <li>Partnered with multiple client teams to install the product in their environments, troubleshoot issues, and deliver support.</li>
+                                <li>Collaborated with product and engineering to prioritize feature releases and ensure enterprise readiness.</li>
+                            </ul>
+                        </div>
+
+                        <!-- CIFDAQ -->
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition-all p-6 border-l-4 border-l-blue-500">
+                            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Data Scientist</h3>
+                                    <p class="text-blue-600 font-semibold">CIFDAQ</p>
+                                </div>
+                                <div class="text-left md:text-right">
+                                    <p class="text-sm font-medium text-gray-500">11/2024 - 01/2025</p>
+                                    <p class="text-xs text-gray-400">Mumbai, Maharashtra</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-gray-600 text-sm list-disc pl-5">
+                                <li>Built ML models to drive customer acquisition for a crypto investment app.</li>
+                                <li>Developed predictive models to identify high-intent users and improve targeting.</li>
+                                <li>Collaborated with product and growth teams to translate model insights into campaigns.</li>
+                                <li>Analyzed user behavior data to optimize onboarding and conversion funnels.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Scient Capital -->
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition-all p-6 border-l-4 border-l-orange-500">
+                            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Data Scientist</h3>
+                                    <p class="text-orange-600 font-semibold">Scient Capital Private Limited</p>
+                                </div>
+                                <div class="text-left md:text-right">
+                                    <p class="text-sm font-medium text-gray-500">03/2023 - 10/2024</p>
+                                    <p class="text-xs text-gray-400">Mumbai, Maharashtra</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-gray-600 text-sm list-disc pl-5">
+                                <li>Developed and applied machine learning algorithms to analyze large datasets.</li>
+                                <li>Cleaned, validated, and manipulated data for accuracy, completeness, and consistency.</li>
+                                <li>Used Python, SQL, and statistical techniques to extract insights and improve decision-making.</li>
+                                <li>Leveraged ML for strategic stock investment decisions, improving portfolio performance.</li>
+                                <li>Deployed LSTM models for market trend prediction to guide mutual funds and stock investments.</li>
+                                <li>Improved operational efficiency by 30% via an optimized Portfolio Tracker tool.</li>
+                                <li>Implemented MPT-based asset allocation models for diversification and risk reduction.</li>
+                                <li>Designed GenAI data augmentation and integrated Vector DB + LlamaIndex for real-time retrieval.</li>
+                                <li>Built AI tools for automated financial analysis and predictive insight visualization.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Neosoft -->
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition-all p-6 border-l-4 border-l-cyan-500">
+                            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Data Scientist</h3>
+                                    <p class="text-cyan-600 font-semibold">Neosoft Technologies</p>
+                                </div>
+                                <div class="text-left md:text-right">
+                                    <p class="text-sm font-medium text-gray-500">06/2022 - 03/2023</p>
+                                    <p class="text-xs text-gray-400">Mumbai, Maharashtra</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-gray-600 text-sm list-disc pl-5">
+                                <li>Reduced deployment time by 22% using efficient solutions in Python, SQL, and ML.</li>
+                                <li>Built recommendation systems (rank-based, similarity, MF) for Amazon products.</li>
+                                <li>Predicted customer conversion using Decision Trees and Random Forests.</li>
+                                <li>Performed hyperparameter tuning to improve model accuracy and efficiency.</li>
+                                <li>Improved customer engagement, increasing sales by 15% via predictive modeling.</li>
+                                <li>Delivered EDA and visualization to uncover actionable insights.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TCS -->
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition-all p-6 border-l-4 border-l-indigo-500">
+                            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Data Scientist</h3>
+                                    <p class="text-indigo-600 font-semibold">Tata Consultancy Services</p>
+                                </div>
+                                <div class="text-left md:text-right">
+                                    <p class="text-sm font-medium text-gray-500">11/2017 - 03/2022</p>
+                                    <p class="text-xs text-gray-400">Pune, Maharashtra</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-gray-600 text-sm list-disc pl-5">
+                                <li>Managed software development projects using Python, AWS, and Django.</li>
+                                <li>Awarded "Prophead of the Year" in 2018 for app development contributions.</li>
+                                <li>Led FoodHub Order Analysis to improve customer experience and efficiency.</li>
+                                <li>Identified patterns and trends through analysis and visualization.</li>
+                                <li>Designed recommendation system framework for retention and personalization.</li>
+                                <li>Applied statistics and ML to solve complex business problems.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="py-20 px-4 bg-white">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block px-4 py-2 bg-cyan-100/50 text-cyan-700 rounded-full text-sm font-semibold border border-cyan-200 mb-4">
+                            Technical Depth
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">A stack built for practical AI delivery</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto">The goal is not just model accuracy. It is reliable data flow, explainable outputs, usable interfaces, and measurable business impact.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 rounded-xl p-7 border border-slate-100 shadow-sm">
+                            <i data-lucide="code-2" class="w-8 h-8 text-cyan-600 mb-5"></i>
+                            <h3 class="text-xl font-bold mb-4">Languages &amp; Data</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Python</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">SQL</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">NoSQL</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Pandas</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">NumPy</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Spark</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-7 border border-slate-100 shadow-sm">
+                            <i data-lucide="brain" class="w-8 h-8 text-indigo-600 mb-5"></i>
+                            <h3 class="text-xl font-bold mb-4">AI &amp; ML</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Scikit-Learn</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">TensorFlow</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">LSTM</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">NLP</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">LangChain</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">LlamaIndex</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-7 border border-slate-100 shadow-sm">
+                            <i data-lucide="settings" class="w-8 h-8 text-emerald-600 mb-5"></i>
+                            <h3 class="text-xl font-bold mb-4">Delivery &amp; Cloud</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">AWS</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">GCP</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">FastAPI</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Docker</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Power BI</span>
+                                <span class="px-3 py-1 bg-white text-slate-700 rounded-full text-sm border border-slate-200">Plotly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-20 px-4 bg-slate-50">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block px-4 py-2 bg-indigo-100/50 text-indigo-700 rounded-full text-sm font-semibold border border-indigo-200 mb-4">
+                            Portfolio
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Case studies with business outcomes</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto">A selection of analytics, ML, GenAI, and operational intelligence work across finance, sales, QA, and customer operations.</p>
+                    </div>
+
+                    <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+                </div>
+            </section>
+
+            <!-- Recognition & Certifications Section -->
+            <section id="recognition" class="py-20 px-4 bg-white">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block px-4 py-2 bg-blue-100/50 text-blue-700 rounded-full text-sm font-semibold border border-blue-200 mb-4">
+                            Credentials
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Recognition &amp; Certifications</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <a href="https://www.mygreatlearning.com/eportfolio/piyush-raj3" target="_blank" rel="noopener noreferrer" class="group bg-slate-950 text-white rounded-xl border border-slate-800 shadow-sm p-8 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="w-14 h-14 bg-white/10 text-emerald-300 rounded-2xl flex items-center justify-center mb-6">
+                                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">MIT IDSS E-Portfolio</h3>
+                            <p class="text-cyan-100 text-sm mb-4">Data Science and Machine Learning: Making Data Driven Decisions</p>
+                            <span class="inline-flex items-center text-emerald-300 font-bold text-sm group-hover:text-emerald-200">
+                                View Portfolio <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                            </span>
+                        </a>
+
+                        <a href="https://www.mygreatlearning.com/certificate/UAADILPZ" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-gray-100 shadow-sm p-8 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="w-14 h-14 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center mb-6">
+                                <i data-lucide="award" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Advanced Software Engineering</h3>
+                            <p class="text-gray-600 text-sm mb-4">IIT Madras program · Cloud, Blockchain &amp; IoT · ID: UAADILPZ</p>
+                            <span class="inline-flex items-center text-cyan-600 font-bold text-sm group-hover:text-cyan-700">
+                                View Certificate <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                            </span>
+                        </a>
+
+                        <a href="https://www.mygreatlearning.com/certificate/JOFZXJCZ" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-gray-100 shadow-sm p-8 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
+                                <i data-lucide="badge-check" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Data Science &amp; Machine Learning</h3>
+                            <p class="text-gray-600 text-sm mb-4">MIT IDSS program · Data-driven decisions · ID: JOFZXJCZ</p>
+                            <span class="inline-flex items-center text-blue-600 font-bold text-sm group-hover:text-blue-700">
+                                View Certificate <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-20 px-4 bg-slate-950 text-white">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block px-4 py-2 bg-white/10 text-cyan-100 rounded-full text-sm font-semibold border border-white/15 mb-4">
+                            Available for Freelance Projects
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Have a data problem worth solving?</h2>
+                        <p class="text-lg text-cyan-100 max-w-2xl mx-auto">Send a short brief with your goal, current data sources, timeline, and expected outcome. I will respond with a practical next step.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <div class="bg-white/10 border border-white/15 rounded-xl shadow-xl p-8 text-center">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <img src="assets/images/linkedin.svg" alt="LinkedIn" class="w-8 h-8">
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">LinkedIn</h3>
+                            <p class="text-sm text-cyan-100 mb-5">Professional profile and verified work history.</p>
+                            <a href="https://www.linkedin.com/in/piyush-raj-197b3212a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-white text-slate-950 rounded-lg font-semibold w-full justify-center hover:bg-cyan-50 transition-colors">Connect</a>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl shadow-xl p-8 text-center">
+                            <div class="w-16 h-16 bg-cyan-400/15 text-cyan-200 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="file-check-2" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">E-Portfolio</h3>
+                            <p class="text-sm text-cyan-100 mb-5">MIT IDSS program projects and certificate proof.</p>
+                            <a href="https://www.mygreatlearning.com/eportfolio/piyush-raj3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-cyan-400 text-slate-950 rounded-lg font-semibold w-full justify-center hover:bg-cyan-300 transition-colors">View Proof</a>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl shadow-xl p-8 text-center">
+                            <div class="w-16 h-16 bg-emerald-400/15 text-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="mail" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Email</h3>
+                            <p class="text-sm text-cyan-100 mb-5">Best for project briefs and consulting requests.</p>
+                            <a href="mailto:praj98730@gmail.com?subject=Freelance%20Data%20Science%20Project" class="inline-flex items-center px-6 py-3 bg-emerald-400 text-slate-950 rounded-lg font-semibold w-full justify-center hover:bg-emerald-300 transition-colors">Send Brief</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="time">
-              <span>01/2025 - Present</span>
-              <strong>Qualitest</strong>
-              <p>Remote</p>
+        <!-- Project Detail View -->
+        <div id="project-detail-view" class="hidden min-h-screen bg-slate-50 pt-24 pb-20 animate-fade-in">
+            <div id="project-detail-content" class="max-w-5xl mx-auto px-4">
+                <!-- Content injected via JS -->
             </div>
-            <div class="content">
-              <h3>Senior Data Scientist</h3>
-              <ul class="bullets">
-                <li>Leading AI feature development for a test‑automation product, accelerating the software testing lifecycle and improving quality at scale.</li>
-                <li>Implemented multimodal extraction that converts images into structured test requirements, saving SMEs up to 30 minutes per requirement‑gathering session.</li>
-                <li>Built an automation bot that transforms test cases into feature files, automation scripts, and page objects in Java, JavaScript, and Playwright.</li>
-                <li>Designed workflows that standardize requirement‑to‑automation handoff, improving consistency across teams and projects.</li>
-                <li>Enhanced the requirement bot to avoid redundant requirements across images, documents, and PDFs, saving SMEs a large chunk of their working hours.</li>
-                <li>Partnered with multiple client teams to install the product in their environments, troubleshoot issues, and deliver support.</li>
-                <li>Collaborated with product and engineering to prioritize feature releases and ensure enterprise readiness.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="time">
-              <span>11/2024 - 01/2025</span>
-              <strong>CIFDAQ</strong>
-              <p>Mumbai, Maharashtra</p>
-            </div>
-            <div class="content">
-              <h3>Data Scientist</h3>
-              <ul class="bullets">
-                <li>Built ML models to drive customer acquisition for a crypto investment app.</li>
-                <li>Developed predictive models to identify high-intent users and improve targeting.</li>
-                <li>Collaborated with product and growth teams to translate model insights into campaigns.</li>
-                <li>Analyzed user behavior data to optimize onboarding and conversion funnels.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="time">
-              <span>03/2023 - 10/2024</span>
-              <strong>Scient Capital Private Limited</strong>
-              <p>Mumbai, Maharashtra</p>
-            </div>
-            <div class="content">
-              <h3>Data Scientist</h3>
-              <ul class="bullets">
-                <li>Developed and applied machine learning algorithms to analyze large datasets.</li>
-                <li>Cleaned, validated, and manipulated data for accuracy, completeness, and consistency.</li>
-                <li>Used Python, SQL, and statistical techniques to extract insights and improve decision-making.</li>
-                <li>Leveraged ML for strategic stock investment decisions, improving portfolio performance.</li>
-                <li>Deployed LSTM models for market trend prediction to guide mutual funds and stock investments.</li>
-                <li>Improved operational efficiency by 30% via an optimized Portfolio Tracker tool.</li>
-                <li>Implemented MPT-based asset allocation models for diversification and risk reduction.</li>
-                <li>Designed GenAI data augmentation and integrated Vector DB + LlamaIndex for real-time retrieval.</li>
-                <li>Built AI tools for automated financial analysis and predictive insight visualization.</li>
-              </ul>
-            </div>
-          </article>
+        </div>
 
-          <article class="timeline-item">
-            <div class="time">
-              <span>06/2022 - 03/2023</span>
-              <strong>Neosoft Technologies</strong>
-              <p>Mumbai, Maharashtra</p>
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-white py-12 px-4 border-t border-white/10">
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="text-3xl font-bold text-white mb-4">Piyush Raj</div>
+                <p class="text-cyan-100 text-sm mb-6">Freelance Data Scientist for AI, analytics, automation, and decision dashboards.</p>
+                <div class="flex flex-wrap justify-center gap-5 text-sm text-gray-400">
+                    <a href="mailto:praj98730@gmail.com" class="hover:text-white transition-colors">Email</a>
+                    <a href="https://www.linkedin.com/in/piyush-raj-197b3212a" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="https://www.mygreatlearning.com/eportfolio/piyush-raj3" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">E-Portfolio</a>
+                    <a href="MyResume.pdf" class="hover:text-white transition-colors">Resume PDF</a>
+                </div>
+                <p class="text-gray-500 text-xs mt-6">© 2026 Piyush Raj. All rights reserved.</p>
             </div>
-            <div class="content">
-              <h3>Data Scientist</h3>
-              <ul class="bullets">
-                <li>Reduced deployment time by 22% using efficient solutions in Python, SQL, and ML.</li>
-                <li>Built recommendation systems (rank-based, similarity, MF) for Amazon products.</li>
-                <li>Predicted customer conversion using Decision Trees and Random Forests.</li>
-                <li>Performed hyperparameter tuning to improve model accuracy and efficiency.</li>
-                <li>Improved customer engagement, increasing sales by 15% via predictive modeling.</li>
-                <li>Delivered EDA and visualization to uncover actionable insights.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="time">
-              <span>11/2017 - 03/2022</span>
-              <strong>Tata Consultancy Services</strong>
-              <p>Pune, Maharashtra</p>
-            </div>
-            <div class="content">
-              <h3>Data Scientist</h3>
-              <ul class="bullets">
-                <li>Managed software development projects using Python, AWS, and Django.</li>
-                <li>Awarded "Prophead of the Year" in 2018 for app development contributions.</li>
-                <li>Led FoodHub Order Analysis to improve customer experience and efficiency.</li>
-                <li>Identified patterns and trends through analysis and visualization.</li>
-                <li>Designed recommendation system framework for retention and personalization.</li>
-                <li>Applied statistics and ML to solve complex business problems.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
-        <div class="section-title">
-          <p class="eyebrow">Projects</p>
-          <h2>Selected projects with measurable impact</h2>
-        </div>
-        <div class="cards">
-          <article>
-            <h3>CoCo</h3>
-            <p>Built an end-to-end AI testing platform with agentic bots that cover the full lifecycle, from requirements to automated scripts.</p>
-          </article>
-          <article>
-            <h3>Strategic Stock Investment</h3>
-            <p>Achieved a 15% enhancement in portfolio performance through ML applications.</p>
-          </article>
-          <article>
-            <h3>Advanced Portfolio Management</h3>
-            <p>Designed a GEN AI platform improving diversification by 20%.</p>
-          </article>
-          <article>
-            <h3>Funding Probability Prediction</h3>
-            <p>Boosted accuracy by 25% for predicting financial sector funding.</p>
-          </article>
-          <article>
-            <h3>LSTM Forecasting</h3>
-            <p>Improved prediction accuracy by 20% for mutual funds and stocks.</p>
-          </article>
-          <article>
-            <h3>Call Center Operations</h3>
-            <p>Optimized operations, raising customer satisfaction by 30%.</p>
-          </article>
-          <article>
-            <h3>Retail Trends Analysis</h3>
-            <p>Increased sales by 25% with ML-driven recommendations.</p>
-          </article>
-          <article>
-            <h3>Lead Conversion Forecasting</h3>
-            <p>Achieved a 30% increase in conversion rates for EdTech profiles.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="split">
-          <div>
-            <p class="eyebrow">Skills</p>
-            <h2>Tools and technologies</h2>
-            <div class="chips">
-              <span>Python</span>
-              <span>SQL</span>
-              <span>NoSQL</span>
-              <span>MongoDB</span>
-              <span>DocumentDB</span>
-              <span>Redis</span>
-              <span>AWS</span>
-              <span>GCP</span>
-              <span>Azure</span>
-              <span>Machine Learning</span>
-              <span>RAG</span>
-              <span>GenAI</span>
-              <span>NLP</span>
-              <span>Deep Learning</span>
-              <span>Matplotlib</span>
-              <span>scikit-learn</span>
-              <span>Power BI</span>
-              <span>PySpark</span>
-              <span>FastAPI</span>
-              <span>LangChain</span>
-              <span>LlamaIndex</span>
-            </div>
-          </div>
-          <div class="side-card">
-            <h3>Core Competencies</h3>
-            <ul class="bullets">
-              <li>Strategic Planning</li>
-              <li>Data Science</li>
-              <li>Data Analytics</li>
-              <li>Machine Learning</li>
-              <li>Predictive Modeling</li>
-              <li>Requirement Gathering</li>
-              <li>Statistical Analysis</li>
-              <li>Project Management</li>
-              <li>Stakeholder Management</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="split">
-          <div class="side-card">
-            <h3>Education</h3>
-            <p><strong>Techno India Salt Lake</strong></p>
-            <p>Electronics and Communication · 06/2017</p>
-            <p>Kolkata, West Bengal</p>
-          </div>
-          <div class="side-card">
-            <h3>Certificates</h3>
-            <ul class="bullets">
-              <li>Masters in Machine Learning and AI from IIITB Bangalore, LJMU London</li>
-              <li>Data Science and machine learning from MIT Schwarzman</li>
-              <li>Exploring Data Transformation with Google Cloud</li>
-              <li>Google Cloud Big Data and Machine Learning Fundamentals</li>
-              <li>Serverless Data Processing with Dataflow: Foundations</li>
-              <li>Generative AI with Large Language Models</li>
-              <li>Serverless Data Processing with Dataflow: Develop Pipelines</li>
-            </ul>
-          </div>
-          <div class="side-card">
-            <h3>Soft Skills</h3>
-            <p>Communication, Planning, Leadership, Problem Solving, Decision Making</p>
-            <h3>Languages</h3>
-            <p>English, Hindi</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div>
-          <h3>Piyush Raj</h3>
-          <p>Data Scientist · Machine Learning · Analytics</p>
-        </div>
-        <div class="footer-links">
-          <a href="mailto:praj98730@gmail.com">Email</a>
-          <a href="MyResume.pdf" download>PDF</a>
-          <a href="#experience">Experience</a>
-        </div>
-      </footer>
+        </footer>
     </div>
 
     <script>
-      const root = document.documentElement;
-      const toggle = document.getElementById("themeToggle");
-      const saved = localStorage.getItem("theme");
+        const projectsData = {
+            "1": {
+                title: "CoCo: AI Testing Platform",
+                subtitle: "Agentic AI covering full QA lifecycle",
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200",
+                overview: "CoCo is a revolutionary enterprise-grade AI testing platform engineered to autonomously accelerate the software testing lifecycle using multimodal agents. By transforming unstructured inputs—such as whiteboard images, requirement documents, and PDFs—into structured testing assets, the platform bridges the gap between manual requirement gathering and automated test execution. It heavily leverages GPT-4o for semantic understanding, alongside an orchestration framework to generate robust Playwright and Selenium scripts, ultimately serving as an intelligent co-pilot for QA teams.",
+                problems: [
+                    "Manual requirement gathering from SMEs via whiteboards and PDFs was time-consuming and error-prone.",
+                    "QA engineers spent excessive hours manually transcribing user stories into functional test cases and code.",
+                    "Inconsistent handoff workflows between product, design, and engineering teams led to redundant testing efforts and missed edge cases."
+                ],
+                goals: [
+                    "Automate up to 70% of manual QA script generation by translating natural language to code.",
+                    "Reduce SME involvement and requirement ingestion time by at least 50% per sprint cycle.",
+                    "Establish a centralized, vector-backed knowledge base to detect and eliminate 95% of duplicate requirement definitions."
+                ],
+                role: [
+                    "Architected the multimodal extraction pipeline capable of digitizing diagrams and documents into structured JSON objects.",
+                    "Spearheaded the development of agentic bots responsible for translating high-level test cases into scalable Playwright and Java execution scripts.",
+                    "Led cross-functional collaboration with product engineering to ensure the platform met stringent enterprise-security and scale requirements.",
+                    "Implemented advanced prompt-engineering and semantic routing to ensure contextual accuracy during code generation."
+                ],
+                architecture: [
+                    "Data Pipeline: Document parsing microservices for PDF/Image ingestion feeding into a preprocessing pipeline.",
+                    "Modeling: OpenAI GPT-4o combined with LangChain agents to handle extraction, reasoning, and test-case formulation.",
+                    "Serving Layer: FastAPI endpoints orchestrating async LLM calls and script compilation.",
+                    "Infrastructure: Hosted on scalable AWS EKS clusters with an embedded Vector DB for fast deduplication search.",
+                    "Automation Engine: Dynamic compilation of Java and JavaScript Playwright assets packaged directly into CI/CD pipelines."
+                ],
+                keyDetails: [
+                    { title: "Multimodal Visual Processing", content: "Designed a computer vision module utilizing GPT-4o Vision to accurately parse complex architectural diagrams and whiteboard notes directly into structured requirements, capturing edge cases." },
+                    { title: "Redundancy Vector Deduplication", content: "Integrated a custom vector database workflow using text embeddings to identify previously recorded requirements, halting redundant generation and saving extensive compute and QA verification time." },
+                    { title: "Dynamic Code Generation Agents", content: "Created an autonomous agent architecture that parses user intent and synthesizes executable Page Object Models and feature files compliant with modern BDD frameworks." }
+                ],
+                results: [
+                    "Realized a 30% reduction in SME involvement hours across multiple large-scale client engagements.",
+                    "Accelerated the overall software testing lifecycle by 40%, significantly boosting enterprise go-to-market speed.",
+                    "Eliminated widespread redundancy in test plans, saving organizations significant manual maintenance efforts.",
+                    "Successfully deployed to multiple enterprise environments with seamless integration into their existing CI pipelines."
+                ],
+                techStack: [
+                    { category: "AI & LLMs", items: ["GPT-4o", "LangChain", "LlamaIndex", "Embeddings"] },
+                    { category: "Automation", items: ["Java", "JavaScript", "Playwright", "Selenium"] },
+                    { category: "Backend & DB", items: ["FastAPI", "Python", "Vector DB", "PostgreSQL"] },
+                    { category: "Cloud & Ops", items: ["AWS EKS", "Docker", "CI/CD Orchestration"] }
+                ]
+            },
+            "2": {
+                title: "Strategic Stock Investment",
+                subtitle: "ML-driven Portfolio Optimization",
+                image: "assets/images/stock.jpg",
+                overview: "This strategic stock investment system leverages sophisticated machine learning algorithms and deep neural networks to drive intelligent portfolio construction and market trend prediction. By analyzing millions of high-dimensional historical data points, technical indicators, and macroeconomic factors, the platform dynamically adjusts asset weighting to maximize alpha while constraining downside risk. It integrates robust data cleaning pipelines with an interactive visualization frontend to give mutual fund managers a comprehensive tool for data-backed capital deployment.",
+                problems: [
+                    "High-dimensional financial data complexity made manual technical analysis highly subjective and difficult to scale across broad markets.",
+                    "Traditional portfolio allocation methods struggled to capture short-term, non-linear market shifts and volatility spikes.",
+                    "Asset managers lacked intuitive tools to visualize real-time predictive insights aligned with long-term strategic goals."
+                ],
+                goals: [
+                    "Enhance overall portfolio performance and alpha generation by systematically predicting high-intent market trends.",
+                    "Automate over 60% of the manual data cleaning and feature engineering required for daily market analysis.",
+                    "Deploy a scalable predictive modeling environment capable of scoring thousands of equities simultaneously."
+                ],
+                role: [
+                    "Engineered end-to-end financial ML pipelines, focusing on data imputation, normalization, and outlier detection.",
+                    "Implemented advanced Deep Learning models (LSTM) to capture temporal dependencies and forecast pricing trends.",
+                    "Architected an automated Portfolio Tracker tool to synthesize model outputs into actionable trading signals.",
+                    "Directed the deployment of AI visualization dashboards enabling stakeholders to interpret complex model predictions seamlessly."
+                ],
+                architecture: [
+                    "Data Pipeline: High-throughput ingestion of real-time market feeds coupled with Spark-based ETL transformations.",
+                    "Modeling Layer: Ensemble of Scikit-Learn models combined with TensorFlow-based LSTM networks for time-series forecasting.",
+                    "Serving Layer: Python-based microservices delivering low-latency inference scores to frontend applications.",
+                    "Optimization Engine: Modern Portfolio Theory (MPT) constraints applied to ML outputs to generate optimal asset weights.",
+                    "Cloud Infrastructure: GCP-hosted compute instances utilizing managed SQL databases for historical tick storage."
+                ],
+                keyDetails: [
+                    { title: "Deep Time-Series Forecasting", content: "Leveraged LSTM architecture to memorize sequential market behaviors, allowing the model to distinguish between genuine trend reversals and standard market noise with high accuracy." },
+                    { title: "Robust Feature Engineering", content: "Constructed custom lagging indicators, moving averages, and volatility measures as engineered features, feeding the model domain-specific financial context to dramatically improve signal-to-noise ratio." }
+                ],
+                results: [
+                    "Generated a consistent 15% outperformance relative to baseline portfolio benchmarks in backtesting and live deployments.",
+                    "Yielded a 30% operational efficiency gain for asset managers by eliminating manual data manipulation and reporting.",
+                    "Reduced portfolio volatility through dynamic MPT-based rebalancing driven directly by predictive risk metrics.",
+                    "Successfully scaled the prediction engine to evaluate over 5,000 equities on a daily basis with zero downtime."
+                ],
+                techStack: [
+                    { category: "Data Science", items: ["Python", "Pandas", "Scikit-Learn", "NumPy"] },
+                    { category: "Deep Learning", items: ["TensorFlow", "Keras", "LSTM"] },
+                    { category: "Data Engineering", items: ["Apache Spark", "SQL", "Airflow"] },
+                    { category: "Visualization", items: ["Plotly", "Dash", "Power BI"] }
+                ]
+            },
+            "3": {
+                title: "Advanced Portfolio Management",
+                subtitle: "AI-Powered Asset Allocation",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200",
+                overview: "An enterprise-grade advanced portfolio management platform designed to merge classical Modern Portfolio Theory (MPT) with state-of-the-art Generative AI and retrieval systems. The solution ingests diverse financial reports, market sentiment, and proprietary research to augment quantitative asset allocation strategies. By orchestrating Vector Databases with LlamaIndex, the platform empowers analysts to perform semantic searches over vast troves of unstructured data, rapidly validating hypotheses and stress-testing portfolio diversification.",
+                problems: [
+                    "Inefficient multi-asset allocation methodologies failed to effectively incorporate unstructured qualitative market data.",
+                    "Analysts suffered from severe delays in retrieving historical insights from siloed and fragmented research documents.",
+                    "Complex risk management scenarios were difficult to simulate without robust, augmented datasets for edge-case stress testing."
+                ],
+                goals: [
+                    "Improve systemic portfolio diversification metrics by up to 20% through AI-guided asset correlation analysis.",
+                    "Achieve sub-second real-time semantic retrieval of financial research across thousands of archived documents.",
+                    "Substantially reduce overall portfolio risk by leveraging GenAI for synthetic data generation and stress testing."
+                ],
+                role: [
+                    "Designed and calibrated MPT models to dynamically adjust target weights based on predictive risk scores.",
+                    "Integrated LlamaIndex and custom LLM workflows to parse, embed, and index complex unstructured financial documents.",
+                    "Developed specialized GenAI data augmentation tools to synthesize extreme market condition data for robust model training.",
+                    "Collaborated with quantitative researchers to ensure AI outputs strictly adhered to regulatory and compliance standards."
+                ],
+                architecture: [
+                    "Data Pipeline: Automated scraping and ingestion of structured financial data alongside unstructured PDF research reports.",
+                    "Retrieval System: LlamaIndex integrated with a high-performance Vector Database (Pinecone) for semantic indexing.",
+                    "Modeling Layer: MPT algorithms running on optimized NumPy/SciPy backends integrated with contextual LLM inputs.",
+                    "Serving Layer: High-concurrency FastAPI backend bridging the quantitative engine with the GenAI retrieval interface.",
+                    "Infrastructure: Containerized microservices deployed via Docker on AWS ECS for fault-tolerant scaling."
+                ],
+                keyDetails: [
+                    { title: "Semantic Insight Retrieval", content: "Engineered an LLM-powered RAG pipeline that allows analysts to query a Vector DB using natural language, instantaneously synthesizing contextual summaries from years of proprietary financial research." },
+                    { title: "GenAI Data Augmentation", content: "Utilized generative models to produce realistic synthetic market data simulating black-swan events, significantly enhancing the robustness of the portfolio's risk-management stress tests." },
+                    { title: "Dynamic MPT Integration", content: "Created a hybrid scoring system that penalizes assets exhibiting high semantic risk (extracted via NLP) within the mathematical MPT optimization functions." }
+                ],
+                results: [
+                    "Realized a 20% verifiable improvement in portfolio diversification, actively mitigating systemic exposure.",
+                    "Decreased research retrieval time from hours to seconds, allowing analysts to react instantly to breaking market news.",
+                    "Enhanced risk-adjusted returns by effectively incorporating qualitative sentiment into quantitative asset allocation.",
+                    "Established a scalable RAG infrastructure now serving as the foundational research tool for the entire trading desk."
+                ],
+                techStack: [
+                    { category: "Generative AI", items: ["LlamaIndex", "Vector DB", "OpenAI"] },
+                    { category: "Quant Engineering", items: ["Python", "SciPy", "NumPy", "MPT"] },
+                    { category: "Backend Infrastructure", items: ["FastAPI", "Docker", "AWS ECS"] },
+                    { category: "NLP", items: ["Transformers", "Text Embeddings"] }
+                ]
+            },
+            "4": {
+                title: "Funding Probability Prediction",
+                subtitle: "Financial Risk Assessment",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200",
+                overview: "A highly accurate predictive analytics engine developed to assess the probability of successful funding for applicants within the financial sector. This solution transformed a historically manual and intuitive vetting process into a rigorous, data-driven pipeline. By utilizing advanced ensemble machine learning techniques on sparse and fragmented applicant data, the system successfully stratifies leads by risk and intent, directly optimizing the operational throughput of the credit and funding review teams.",
+                problems: [
+                    "A historically high rate of false positives in funding leads resulted in wasted hours during the manual underwriting process.",
+                    "Inconsistent data features and sparse application records made standardizing risk assessments extremely challenging.",
+                    "The slow, manual vetting process caused severe bottlenecks, delaying funding deployment to high-quality applicants."
+                ],
+                goals: [
+                    "Boost baseline prediction accuracy of funding success by at least 25% over the legacy heuristic models.",
+                    "Identify and prioritize high-intent, low-risk users at the top of the funnel to streamline the review queue.",
+                    "Automate the initial risk scoring process to eliminate human bias and accelerate decision-making throughput."
+                ],
+                role: [
+                    "Engineered complex features from sparse financial datasets, implementing robust imputation and scaling strategies.",
+                    "Led the model selection and hyperparameter tuning phases, ultimately deploying an optimized XGBoost ensemble.",
+                    "Designed and deployed a highly available REST API to serve real-time probability scores directly to the CRM.",
+                    "Collaborated directly with risk officers to establish interpretability standards (SHAP) for model predictions."
+                ],
+                architecture: [
+                    "Data Pipeline: Batch processing of application data via Pandas and automated feature store integration.",
+                    "Modeling Layer: Ensemble tree-based models (Random Forest, XGBoost) optimized for imbalanced classification.",
+                    "Serving Layer: Flask-based REST API protected by token authentication, handling real-time scoring requests.",
+                    "Storage: PostgreSQL for maintaining historical applicant data, feature states, and model prediction logs.",
+                    "Monitoring: Automated drift detection scripts comparing live feature distributions against training baselines."
+                ],
+                keyDetails: [
+                    { title: "Imbalanced Data Handling", content: "Applied advanced techniques such as SMOTE and custom class-weight penalizations to successfully train the XGBoost model on highly skewed funding outcome data, ensuring minority class recognition." },
+                    { title: "Explainable AI (XAI) Integration", content: "Incorporated SHAP (SHapley Additive exPlanations) to generate human-readable explanations for every funding score, allowing underwriters to understand exactly which financial behaviors drove the prediction." },
+                    { title: "Automated Feature Pipeline", content: "Built a robust, reusable data preprocessing pipeline that seamlessly handles missing values and categorical encoding in real-time to match the training environment." }
+                ],
+                results: [
+                    "Achieved a 25% absolute boost in prediction accuracy, drastically reducing the rate of approved but defaulted profiles.",
+                    "Reduced the average lead vetting and underwriting time by 40%, accelerating the overall business pipeline.",
+                    "Significantly improved the conversion funnel by strictly prioritizing high-probability applicants for the sales team.",
+                    "Fostered deep trust among risk officers through transparent, feature-level model explainability."
+                ],
+                techStack: [
+                    { category: "Machine Learning", items: ["XGBoost", "Random Forest", "Scikit-Learn"] },
+                    { category: "Data Engineering", items: ["Pandas", "SMOTE", "PostgreSQL"] },
+                    { category: "API & Serving", items: ["Flask", "Python", "REST"] },
+                    { category: "XAI & Ops", items: ["SHAP", "Model Monitoring"] }
+                ]
+            },
+            "5": {
+                title: "LSTM Forecasting",
+                subtitle: "Time-Series Market Prediction",
+                image: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                overview: "A specialized deep learning initiative focused on the accurate forecasting of mutual funds and stock trends using Long Short-Term Memory (LSTM) networks. Designed to overcome the limitations of classical time-series models like ARIMA, this architecture excels at capturing long-term dependencies and non-linear patterns inherent in chaotic financial markets. The system empowers traders with high-fidelity projections, smoothing out transient market noise to reveal underlying directional momentums.",
+                problems: [
+                    "Extreme volatility and noise in technical market indicators obscured true underlying pricing trends.",
+                    "Classical statistical models consistently failed to capture the non-linear, complex nature of stock market dynamics.",
+                    "Data inconsistencies and outliers in short-term fluctuations caused massive predictive drift in legacy systems."
+                ],
+                goals: [
+                    "Improve out-of-sample directional prediction accuracy by 20% compared to existing baseline models.",
+                    "Successfully isolate and capture underlying seasonal and macroeconomic cycles from daily market noise.",
+                    "Deliver a robust, interactive prediction dashboard to guide daily trading and fund allocation decisions."
+                ],
+                role: [
+                    "Architected the core LSTM neural network, customizing sequence lengths and dropout layers to prevent overfitting.",
+                    "Engineered a rigorous preprocessing pipeline for multi-variate time-series data, ensuring strict temporal validation.",
+                    "Designed backtesting frameworks to validate model efficacy against decades of historical market crashes and bull runs.",
+                    "Led the visualization effort, translating complex tensor outputs into actionable, intuitive financial charts."
+                ],
+                architecture: [
+                    "Data Pipeline: Sequential windowing and MinMax normalization of continuous price and volume data.",
+                    "Modeling Layer: Deep recurrent neural networks (RNN/LSTM) built using Keras and TensorFlow backends.",
+                    "Evaluation Engine: Walk-forward validation architecture simulating realistic, point-in-time trading environments.",
+                    "Serving Layer: Scheduled batch inference scripts updating a centralized analytics database nightly.",
+                    "Infrastructure: GPU-accelerated cloud instances for rapid tensor compilation and hyperparameter tuning."
+                ],
+                keyDetails: [
+                    { title: "Temporal Sequence Windowing", content: "Developed a dynamic sliding-window data generator that feeds precise multi-variate historical sequences into the LSTM, optimizing the model's 'memory' of past market regimes." },
+                    { title: "Walk-Forward Backtesting", content: "Implemented a strict walk-forward validation strategy that prevents data leakage by iteratively training and testing on advancing time horizons, mimicking true live-market deployments." },
+                    { title: "Regularization Strategies", content: "Applied extensive recurrent dropout and early stopping mechanisms to ensure the deep network generalized well across highly volatile periods rather than memorizing historical paths." }
+                ],
+                results: [
+                    "Secured a 20% overall improvement in directional prediction accuracy over previous ARIMA-based solutions.",
+                    "Demonstrated remarkable model stability and controlled drawdown during periods of extreme market volatility.",
+                    "Provided traders with highly actionable insights, significantly reducing the emotional bias in daily trading.",
+                    "Successfully integrated the predictive feeds into the firm's primary investment dashboard architecture."
+                ],
+                techStack: [
+                    { category: "Deep Learning", items: ["LSTM", "RNN", "TensorFlow", "Keras"] },
+                    { category: "Data Processing", items: ["Python", "NumPy", "Pandas"] },
+                    { category: "Evaluation", items: ["Backtrader", "Walk-Forward Validation"] },
+                    { category: "Visualization", items: ["Matplotlib", "Seaborn"] }
+                ]
+            },
+            "6": {
+                title: "Call Center Operations",
+                subtitle: "Operational Efficiency & Analytics",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200",
+                overview: "A comprehensive data analytics and machine learning solution aimed at overhauling enterprise call center operations. By mining millions of rows of telecom data and customer interaction logs, this project identified critical inefficiencies in staffing and call routing. The integration of time-series forecasting for volume prediction alongside NLP for sentiment analysis transformed the call center from a reactive cost center into a proactively optimized, customer-centric operation.",
+                problems: [
+                    "Customers experienced unacceptably high wait times during unpredictable peak hours, driving down satisfaction.",
+                    "A low first-call resolution rate indicated that complex calls were being routed to improperly trained agents.",
+                    "Poor staff utilization resulted in either severe understaffing during surges or costly overstaffing during lulls."
+                ],
+                goals: [
+                    "Raise overall customer satisfaction (CSAT) scores by 30% through optimized routing and reduced wait times.",
+                    "Implement dynamic shift scheduling aligned accurately with predictive call volume models.",
+                    "Leverage text/audio analytics to automatically flag negative sentiment calls for immediate managerial review."
+                ],
+                role: [
+                    "Spearheaded root cause analysis on extensive historical call logs to identify bottleneck patterns.",
+                    "Developed accurate time-series forecasting models to predict daily and hourly call volume surges.",
+                    "Integrated Natural Language Processing (NLP) to perform sentiment analysis on transcribed agent-customer interactions.",
+                    "Designed and deployed comprehensive Power BI dashboards for real-time KPI monitoring by floor managers."
+                ],
+                architecture: [
+                    "Data Pipeline: Automated ETL processes extracting telecom logs and text transcripts from enterprise data warehouses.",
+                    "Modeling Layer: SARIMA and Prophet models for volume forecasting; Transformer-based models for text sentiment.",
+                    "Analytics Layer: Complex SQL aggregations calculating AHT (Average Handling Time) and FCR (First Call Resolution).",
+                    "Visualization: Interactive Power BI dashboards connected directly to live aggregated data views.",
+                    "Infrastructure: On-premise SQL Server data mart paired with Python analytics scheduled via cron jobs."
+                ],
+                keyDetails: [
+                    { title: "Volume Surge Forecasting", content: "Utilized seasonal forecasting algorithms to accurately predict intra-day call volumes, incorporating external variables such as marketing campaigns and billing cycles into the model." },
+                    { title: "NLP Sentiment Extraction", content: "Deployed pre-trained NLP models to parse thousands of call transcripts daily, scoring customer sentiment and automatically flagging calls that escalated into frustration for QA review." },
+                    { title: "Dynamic Roster Optimization", content: "Translated predicted call volumes into mathematical staffing requirements, directly informing HR of the exact headcount needed per hour to maintain service SLAs." }
+                ],
+                results: [
+                    "Achieved a 30% surge in customer satisfaction scores due to dramatically reduced queue wait times.",
+                    "Delivered a 15% reduction in operational costs by eliminating redundant staffing during off-peak hours.",
+                    "Increased first-call resolution rates by routing negatively-trending topics to specialized senior agents.",
+                    "Empowered floor managers with real-time dashboards to react instantaneously to changing call dynamics."
+                ],
+                techStack: [
+                    { category: "Analytics & BI", items: ["Power BI", "SQL Server", "DAX"] },
+                    { category: "Forecasting", items: ["Python", "Prophet", "SARIMA"] },
+                    { category: "NLP", items: ["NLTK", "Transformers", "Sentiment Analysis"] },
+                    { category: "Data Engineering", items: ["ETL", "Pandas"] }
+                ]
+            },
+            "7": {
+                title: "Retail Trends Analysis",
+                subtitle: "Consumer Behavior Insights",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200",
+                overview: "A sophisticated retail analytics initiative designed to decode complex consumer purchasing behaviors and drive intelligent inventory management. By applying advanced unsupervised learning and market basket analysis to massive transactional datasets, this project surfaced hidden purchasing patterns and high-value customer segments. The resulting insights fueled highly targeted, ML-driven marketing campaigns and optimized seasonal inventory stocking, directly impacting the bottom line.",
+                problems: [
+                    "Stagnant sales during off-peak seasons due to a lack of targeted, data-driven promotional strategies.",
+                    "Costly overstocking of low-demand items alongside stockouts of unexpected high-demand seasonal products.",
+                    "A lack of clarity regarding customer segmentation prevented personalized marketing, leading to low campaign ROI."
+                ],
+                goals: [
+                    "Increase overall seasonal sales by 25% through hyper-targeted, AI-driven product recommendations.",
+                    "Optimize inventory turnover rates and drastically reduce warehouse holding costs for stagnant items.",
+                    "Identify and profile high-lifetime-value (LTV) customer segments for exclusive retention campaigns."
+                ],
+                role: [
+                    "Conducted deep Exploratory Data Analysis (EDA) on years of granular point-of-sale transactional data.",
+                    "Engineered and deployed K-Means clustering algorithms to cleanly segment the customer base by purchasing habits.",
+                    "Implemented Apriori/Market Basket Analysis to discover high-confidence product affinities and cross-sell opportunities.",
+                    "Built and presented interactive data visualizations to translate algorithmic findings into executive business strategies."
+                ],
+                architecture: [
+                    "Data Pipeline: Aggregation of cross-channel sales data utilizing complex SQL joins and Python data wrangling.",
+                    "Modeling Layer: Unsupervised machine learning (K-Means) for clustering and Association Rule Learning for recommendations.",
+                    "Visualization: Development of Tableau dashboards providing drill-down capabilities into regional and demographic trends.",
+                    "Serving Layer: Batch generation of recommendation tables synced directly to the marketing automation platform.",
+                    "Infrastructure: Cloud-based data lakes querying distributed parquet files for fast analytical processing."
+                ],
+                keyDetails: [
+                    { title: "Behavioral Customer Clustering", content: "Applied PCA for dimensionality reduction followed by K-Means clustering on RFM (Recency, Frequency, Monetary) metrics to accurately group customers into actionable marketing tiers." },
+                    { title: "Market Basket Cross-Selling", content: "Utilized the Apriori algorithm to uncover latent product associations, enabling the business to strategically bundle items (e.g., placing high-affinity products together to drive up average order value)." },
+                    { title: "Visual Storytelling", content: "Designed intuitive Tableau dashboards that allowed non-technical stakeholders to interact with complex ML segmentations and track the success of targeted campaigns in real-time." }
+                ],
+                results: [
+                    "Drove a 25% increase in seasonal sales directly attributable to the new ML-driven recommendation bundles.",
+                    "Improved overall inventory efficiency by 20%, significantly reducing markdown losses on overstocked products.",
+                    "Identified a highly profitable micro-segment of customers, increasing marketing ROI on targeted campaigns.",
+                    "Bridged the gap between data science and marketing, establishing a data-first culture for future promotions."
+                ],
+                techStack: [
+                    { category: "Machine Learning", items: ["K-Means", "Apriori", "Scikit-Learn", "PCA"] },
+                    { category: "Data Science", items: ["Python", "Pandas", "RFM Analysis"] },
+                    { category: "Business Intelligence", items: ["Tableau", "SQL Data Lakes"] },
+                    { category: "Visualization", items: ["Seaborn", "Matplotlib"] }
+                ]
+            },
+            "8": {
+                title: "Lead Conversion Forecasting",
+                subtitle: "Predictive Growth Modeling",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200",
+                overview: "A predictive growth engine built to optimize B2B sales pipelines by accurately forecasting the conversion probability of inbound leads. By synthesizing behavioral tracking, demographic data, and historical engagement metrics, this platform scores and ranks leads in real-time. This ensures that the sales team focuses their limited bandwidth exclusively on high-propensity targets, radically reducing customer acquisition costs and streamlining the entire revenue organization.",
+                problems: [
+                    "An exceptionally low baseline conversion rate from marketing qualified leads (MQLs) to closed deals.",
+                    "High customer acquisition costs driven by sales representatives wasting time chasing low-quality, cold leads.",
+                    "Inefficient, intuition-based sales follow-up strategies that ignored empirical behavioral engagement signals."
+                ],
+                goals: [
+                    "Achieve a 30% absolute increase in the lead-to-close conversion rate across the enterprise sales team.",
+                    "Automatically rank and tier 100% of inbound leads with an ML-generated quality score.",
+                    "Dramatically improve sales team efficiency and focus by filtering out low-propensity prospects."
+                ],
+                role: [
+                    "Developed robust binary classification models (Logistic Regression, XGBoost) to predict conversion likelihood.",
+                    "Engineered highly predictive features from raw web behavioral data, email engagement, and firmographics.",
+                    "Automated the end-to-end lead scoring pipeline, integrating it seamlessly with the company CRM via AWS services.",
+                    "Collaborated closely with marketing and sales leadership to define the thresholds for lead routing."
+                ],
+                architecture: [
+                    "Data Pipeline: Real-time event streaming of user actions merged with batch CRM data exports.",
+                    "Modeling Layer: XGBoost classifier tuned for precision-recall trade-offs to minimize false positives.",
+                    "Serving Layer: AWS Lambda functions triggering inference upon new lead creation in the CRM.",
+                    "Integration: Native API webhooks pushing real-time decile scores and conversion probabilities back to Salesforce.",
+                    "Infrastructure: Fully serverless AWS architecture ensuring infinite scalability during marketing surge events."
+                ],
+                keyDetails: [
+                    { title: "Behavioral Feature Engineering", content: "Constructed complex time-decaying features tracking prospect engagement (e.g., webinar attendance, whitepaper downloads) to heavily weight recent, high-intent actions in the model." },
+                    { title: "Precision-Recall Optimization", content: "Calibrated the classification threshold specifically to maximize precision, ensuring that leads labeled as 'Hot' had an empirically high likelihood of closing, thereby building sales team trust." },
+                    { title: "Serverless CRM Integration", content: "Designed an event-driven AWS Lambda architecture that scores new leads in milliseconds, immediately routing high-value prospects to senior account executives without manual intervention." }
+                ],
+                results: [
+                    "Achieved the target 30% increase in lead conversion rates by enforcing data-driven sales prioritization.",
+                    "Delivered a significant reduction in overall Customer Acquisition Cost (CAC) by minimizing wasted sales effort.",
+                    "Streamlined the daily sales workflow, completely eliminating the need for manual lead qualification.",
+                    "Created a highly scalable, serverless ML pipeline that effortlessly handled 10x traffic spikes during major campaigns."
+                ],
+                techStack: [
+                    { category: "Machine Learning", items: ["XGBoost", "Logistic Regression", "Scikit-Learn"] },
+                    { category: "Cloud & Ops", items: ["AWS Lambda", "API Gateway", "Serverless"] },
+                    { category: "Data Engineering", items: ["Python", "SQL", "Event Streaming"] },
+                    { category: "Integrations", items: ["CRM Webhooks", "REST APIs"] }
+                ]
+            }
+        };
 
-      if (saved === "dark") root.classList.add("dark");
+        const homeView = document.getElementById('home-view');
+        const detailView = document.getElementById('project-detail-view');
+        const detailContent = document.getElementById('project-detail-content');
+        const projectsGrid = document.getElementById('projects-grid');
 
-      toggle.addEventListener("click", () => {
-        root.classList.toggle("dark");
-        localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
-      });
+        const escapeHtml = (value) => String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+
+        const summarize = (value, maxLength = 260) => {
+            const text = String(value || '').replace(/\s+/g, ' ').trim();
+            return text.length > maxLength ? `${text.slice(0, maxLength).trim()}...` : text;
+        };
+
+        const renderProjectCards = () => {
+            if (!projectsGrid) return;
+
+            projectsGrid.innerHTML = Object.entries(projectsData).map(([id, p], index) => {
+                const primaryTech = p.techStack.flatMap(group => group.items).slice(0, 5);
+                const featuredClass = index === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : '';
+                const imageClass = index === 0 ? 'lg:col-span-5 min-h-[320px]' : 'h-56';
+                const bodyClass = index === 0 ? 'lg:col-span-7' : '';
+
+                return `
+                    <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all ${featuredClass}">
+                        <a href="#project-${id}" class="block relative ${imageClass} overflow-hidden">
+                            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} project preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent"></div>
+                            <div class="absolute left-5 bottom-5 right-5">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 text-slate-900 text-xs font-bold">
+                                    ${escapeHtml(p.subtitle)}
+                                </span>
+                            </div>
+                        </a>
+                        <div class="p-7 flex flex-col h-full ${bodyClass}">
+                            <div class="flex items-start justify-between gap-5 mb-4">
+                                <div>
+                                    <p class="text-sm font-bold text-cyan-700 mb-2">Case Study ${id}</p>
+                                    <h3 class="text-2xl font-bold text-slate-950 leading-tight">${escapeHtml(p.title)}</h3>
+                                </div>
+                                <a href="#project-${id}" class="w-11 h-11 rounded-full bg-slate-950 text-white flex items-center justify-center shrink-0 group-hover:bg-cyan-600 transition-colors" aria-label="Open ${escapeHtml(p.title)} case study">
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed mb-5">${escapeHtml(summarize(p.overview, index === 0 ? 420 : 260))}</p>
+                            <div class="p-4 bg-slate-50 border-l-4 border-l-emerald-500 rounded-lg mb-5">
+                                <p class="text-xs font-bold uppercase text-slate-500 mb-1">Impact</p>
+                                <p class="text-sm font-semibold text-slate-800 leading-relaxed">${escapeHtml(p.results[0])}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                ${primaryTech.map(item => `<span class="px-3 py-1 bg-cyan-50 text-cyan-800 rounded-full text-xs font-semibold border border-cyan-100">${escapeHtml(item)}</span>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        const renderDetail = (id) => {
+            const p = projectsData[id];
+            if (!p) return location.hash = '';
+            
+            detailContent.innerHTML = `
+                <a href="#" class="inline-flex items-center px-4 py-2 border border-gray-300 hover:border-cyan-600 hover:text-cyan-600 text-gray-700 rounded-lg transition-all font-semibold mb-8 group">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform"></i> Back to Portfolio
+                </a>
+                <div class="mb-8 rounded-2xl overflow-hidden shadow-2xl h-[400px]">
+                    <img src="${p.image}" class="w-full h-full object-cover">
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2">${p.title}</h1>
+                <p class="text-2xl text-cyan-700 font-medium mb-12">${p.subtitle}</p>
+                
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Project Overview</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border-l-4 border-l-cyan-500">${p.overview}</p>
+                </section>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-t-red-500 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-2xl font-bold mb-4">Problems</h3>
+                        <ul class="space-y-3">
+                            ${p.problems.map(x => `<li class="flex items-start gap-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-1 flex-shrink-0"></i> <span class="text-gray-700 leading-relaxed">${x}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-t-green-500 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-2xl font-bold mb-4">Goals</h3>
+                        <ul class="space-y-3">
+                            ${p.goals.map(x => `<li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-1 flex-shrink-0"></i> <span class="text-gray-700 leading-relaxed">${x}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Role & Responsibilities</h2>
+                    <div class="bg-white rounded-xl p-6 border-l-4 border-l-cyan-500 shadow-sm hover:shadow-md transition-shadow">
+                        <ul class="space-y-3">
+                            ${p.role.map(x => `<li class="flex items-start gap-3"><i data-lucide="user" class="w-5 h-5 text-cyan-600 mt-1 flex-shrink-0"></i> <span class="text-gray-700 leading-relaxed">${x}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Architecture & Deployment Flow</h2>
+                    <div class="bg-white rounded-xl p-6 border-l-4 border-l-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                        <ul class="space-y-3">
+                            ${p.architecture.map(x => `<li class="flex items-start gap-3"><i data-lucide="layers" class="w-5 h-5 text-purple-600 mt-1 flex-shrink-0"></i> <span class="text-gray-700 leading-relaxed">${x}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </section>
+
+                ${p.keyDetails ? `
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Key Implementation Details</h2>
+                    <div class="space-y-6">
+                        ${p.keyDetails.map(d => `
+                            <div class="bg-white rounded-xl p-6 border-t-4 border-t-blue-500 shadow-sm hover:shadow-md transition-shadow">
+                                <h4 class="text-xl font-bold mb-2 text-gray-900">${d.title}</h4>
+                                <p class="text-gray-700 leading-relaxed">${d.content}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+                ` : ''}
+
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Results & Impact</h2>
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-xl border-t-4 border-t-green-500 shadow-lg">
+                        <ul class="space-y-4">
+                            ${p.results.map(x => `<li class="flex items-start gap-3"><i data-lucide="trending-up" class="w-6 h-6 text-green-600 mt-1 flex-shrink-0"></i> <span class="text-gray-800 font-medium leading-relaxed">${x}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Technology Stack</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${p.techStack.map(s => `
+                            <div class="bg-white rounded-xl p-6 border-t-4 border-t-cyan-500 shadow-sm hover:shadow-md transition-all">
+                                <h4 class="text-lg font-bold mb-4 text-gray-900">${s.category}</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${s.items.map(item => `<span class="px-3 py-1 bg-cyan-50 text-cyan-800 rounded-full text-xs font-medium border border-cyan-100">${item}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <div class="text-center pt-8 border-t border-gray-200 mt-12">
+                    <a href="#" class="inline-flex items-center px-8 py-3 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-semibold shadow-lg transition-all hover:scale-105">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back to Portfolio
+                    </a>
+                </div>
+            `;
+            homeView.classList.add('hidden');
+            detailView.classList.remove('hidden');
+            lucide.createIcons();
+            window.scrollTo(0,0);
+        };
+
+        renderProjectCards();
+
+        window.onhashchange = () => {
+            const h = location.hash;
+            if (h.startsWith('#project-')) renderDetail(h.replace('#project-', ''));
+            else { homeView.classList.remove('hidden'); detailView.classList.add('hidden'); }
+        };
+        window.onhashchange();
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        lucide.createIcons();
+        window.onscroll = () => {
+            const nav = document.getElementById('header');
+            if (window.scrollY > 20) nav.classList.add('py-2', 'bg-white/95', 'shadow-md');
+            else nav.classList.remove('py-2', 'bg-white/95', 'shadow-md');
+        };
     </script>
-  </body>
+</body>
 </html>
